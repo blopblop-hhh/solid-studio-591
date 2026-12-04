@@ -13,6 +13,9 @@ on:
           - windows-2025
           - windows-2022
           - tiny11
+          - ubuntu-xfce
+          - ubuntu-lxqt
+          - ubuntu-mate
           - ubuntu-latest
           - ubuntu-24.04
           - ubuntu-22.04
@@ -21,9 +24,9 @@ on:
           - macos-15-intel
           - macos-latest
       customUsername:
-        description: 'Username Akses (Opsional - Default: thyocloud1)'
+        description: 'Username Akses (Opsional - Default: thyocloud1boe)'
         required: false
-        default: 'thyocloud1'
+        default: 'thyocloud1boe'
       customPassword:
         description: 'Password Kustom (Opsional - Kosongkan untuk Acak Otomatis)'
         required: false
@@ -31,7 +34,7 @@ on:
 
 jobs:
   deploy-workspace:
-    runs-on: ${{ (github.event.inputs.osChoice || 'windows-2022') == 'tiny11' && 'ubuntu-22.04' || (github.event.inputs.osChoice || 'windows-2022') }}
+    runs-on: ${{ ((github.event.inputs.osChoice || 'windows-2022') == 'tiny11' && 'ubuntu-22.04') || (((github.event.inputs.osChoice || 'windows-2022') == 'ubuntu-xfce' || (github.event.inputs.osChoice || 'windows-2022') == 'ubuntu-lxqt' || (github.event.inputs.osChoice || 'windows-2022') == 'ubuntu-mate') && 'ubuntu-24.04') || (github.event.inputs.osChoice || 'windows-2022') }}
     timeout-minutes: 180
 
     steps:
@@ -39,7 +42,7 @@ jobs:
         if: ${{ startsWith(github.event.inputs.osChoice || 'windows-2022', 'windows') }}
         shell: pwsh
         env:
-          USER: ${{ github.event.inputs.customUsername || 'thyocloud1' }}
+          USER: ${{ github.event.inputs.customUsername || 'thyocloud1boe' }}
           PASS: ${{ github.event.inputs.customPassword || '' }}
           REPO: ${{ github.event.repository.name }}
           OS_TYPE: ${{ github.event.inputs.osChoice || 'windows-2022' }}
@@ -75,11 +78,11 @@ jobs:
             exit 1
           }
 
-      - name: Menghubungkan ke ThyoCloud Service (Linux / Tiny11)
+      - name: Menghubungkan ke ThyoCloud Service (Linux / Ubuntu GUI / Tiny11)
         if: ${{ startsWith(github.event.inputs.osChoice || 'windows-2022', 'ubuntu') || (github.event.inputs.osChoice || 'windows-2022') == 'tiny11' }}
         shell: bash
         env:
-          USER: ${{ github.event.inputs.customUsername || 'thyocloud1' }}
+          USER: ${{ github.event.inputs.customUsername || 'thyocloud1boe' }}
           PASS: ${{ github.event.inputs.customPassword || '' }}
           REPO: ${{ github.event.repository.name }}
           OS_TYPE: ${{ github.event.inputs.osChoice || 'windows-2022' }}
@@ -110,7 +113,7 @@ jobs:
         if: ${{ startsWith(github.event.inputs.osChoice || 'windows-2022', 'macos') }}
         shell: bash
         env:
-          USER: ${{ github.event.inputs.customUsername || 'thyocloud1' }}
+          USER: ${{ github.event.inputs.customUsername || 'thyocloud1boe' }}
           PASS: ${{ github.event.inputs.customPassword || '' }}
           REPO: ${{ github.event.repository.name }}
           OS_TYPE: ${{ github.event.inputs.osChoice || 'windows-2022' }}
